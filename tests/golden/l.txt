@@ -1,0 +1,249 @@
+=== L1 slot 0 and slot 1 down, SYN_REPORT
+settings: ""
+> open
+grab 1
+> 50.000000 s=0 id=1 maj=400 min=320 x=-2268 y=602 p=95 s=1 id=2 maj=400 min=320 x=552 y=-718 p=95 .
+< 50.000000 s=0 id=1 x=949021 y=1012443 s=1 id=2 x=1009021 y=982443 f2=1 T=1 X=949021 Y=1012443
+> timers served up to 54.000000
+
+=== L2 a slot out of range is ignored
+settings: ""
+> open
+grab 1
+> 50.000000 s=0 id=1 maj=400 min=320 x=-2268 y=602 p=95 .
+< 50.000000 s=0 id=1 x=949021 y=1012443 f1=1 T=1 X=949021 Y=1012443
+> 50.008000 s=40 x=1022 y=-2038 .
+> timers served up to 54.008000
+
+=== L3 dropped events are discarded until the report
+settings: ""
+> open
+grab 1
+> 50.000000 DROP s=1 id=5 x=-1328 y=-278 L=1 .
+> timers served up to 54.000000
+
+=== L4 the read-back replaces the selected slot
+settings: ""
+> open
+grab 1
+> 50.000000 s=0 id=1 maj=400 min=320 x=-2268 y=-278 p=95 s=1 id=2 maj=400 min=320 x=-858 y=-278 p=95 .
+< 50.000000 s=0 id=1 x=949021 y=992443 s=1 id=2 x=979021 y=992443 f2=1 T=1 X=949021 Y=992443
+> 50.008000 s=0 x=-2221 .
+< 50.008000 s=0 x=950021 X=950021
+> 50.016000 DROP
+> read-back: slot 1, button false, error None, slots 0:[1, -1751, -278, 95, 400, 320] 1:[2, 176, -278, 95, 400, 320]
+> 50.024000 .
+< 50.024000 s=0 x=960021 s=1 x=1001021 X=960021
+> 50.032000 x=552 .
+< 50.032000 s=1 x=1009021
+> timers served up to 54.032000
+
+=== L5 the read-back takes the button
+settings: ""
+> open
+grab 1
+> 50.000000 DROP
+> read-back: slot 0, button true, error None, slots
+> 50.000000 .
+< 50.000000 L=1
+> timers served up to 54.000000
+
+=== L6 open reads back and grabs
+settings: ""
+> read-back: slot 0, button false, error None, slots 0:[7, -858, -278, 95, 400, 320]
+> open
+grab 1
+> 50.000000 .
+< 50.000000 s=0 id=1 x=979021 y=992443 f1=1 T=1 X=979021 Y=992443
+> trackpad gone at 50.008000
+< 50.008000 s=0 id=-1 f1=0 T=0
+grab 0
+> timers served up to 54.000000
+
+=== L7 a refused grab fails open
+settings: ""
+> pad [-3678, 3934, 47, -2478, 2587, 44, 15] refuses grab Some(true)
+> open
+grab 1 refused
+open failed: ResourceBusy
+> 50.000000 .
+
+=== L8 a device fault is fatal and releases the grab
+settings: ""
+> open
+grab 1
+> the device fails at report 1 written from now
+> 50.000000 s=0 id=1 maj=400 min=320 x=-858 y=-278 p=95 .
+grab 0
+fatal: StorageFull Some(28)
+
+=== L9 a device fault on the third frame
+settings: ""
+> open
+grab 1
+> the device fails at report 3 written from now
+> 50.000000 s=0 id=1 maj=400 min=320 x=-858 y=-278 p=95 .
+< 50.000000 s=0 id=1 x=979021 y=992443 f1=1 T=1 X=979021 Y=992443
+> 50.008000 s=0 maj=400 min=320 x=-811 y=-278 p=95 .
+< 50.008000 s=0 x=980021 X=980021
+> 50.016000 s=0 maj=400 min=320 x=-764 y=-278 p=95 .
+grab 0
+fatal: StorageFull Some(28)
+
+=== L10 the next read fails with errno 19
+settings: ""
+> open
+grab 1
+> 50.000000 s=0 id=1 maj=400 min=320 x=-858 y=-278 p=95 .
+< 50.000000 s=0 id=1 x=979021 y=992443 f1=1 T=1 X=979021 Y=992443
+> read fails with errno 19 at 50.008000
+grab 0
+unplugged
+< 50.008000 s=0 id=-1 f1=0 T=0
+grab 0
+> timers served up to 54.000000
+
+=== L10 the next read fails with errno 5
+settings: ""
+> open
+grab 1
+> 50.000000 s=0 id=1 maj=400 min=320 x=-858 y=-278 p=95 .
+< 50.000000 s=0 id=1 x=979021 y=992443 f1=1 T=1 X=979021 Y=992443
+> read fails with errno 5 at 50.008000
+grab 0
+unplugged
+< 50.008000 s=0 id=-1 f1=0 T=0
+grab 0
+> timers served up to 54.000000
+
+=== L11 the next read fails with error 22
+settings: ""
+> open
+grab 1
+> 50.000000 s=0 id=1 maj=400 min=320 x=-858 y=-278 p=95 .
+< 50.000000 s=0 id=1 x=979021 y=992443 f1=1 T=1 X=979021 Y=992443
+> read fails with errno 22 at 50.008000
+grab 0
+fatal: InvalidInput Some(22)
+
+=== L12 read-back sizes decide the touches
+settings: ""
+> read-back: slot 0, button false, error None, slots 3:[10, -858, -278, 95, 400, 320] 4:[11, 1022, -278, 95, 9, 9]
+> open
+grab 1
+> 50.000000 .
+< 50.000000 s=3 id=1 x=979021 y=992443 f1=1 T=1 X=979021 Y=992443
+> timers served up to 54.000000
+
+=== L13 the read-back holds another tracking id at the same place
+settings: ""
+> open
+grab 1
+> 50.000000 s=0 id=1 maj=400 min=320 x=-858 y=-278 p=95 .
+< 50.000000 s=0 id=1 x=979021 y=992443 f1=1 T=1 X=979021 Y=992443
+> 50.008000 s=0 maj=400 min=320 x=-858 y=-278 p=95 .
+> 50.016000 DROP
+> read-back: slot 0, button false, error None, slots 0:[9, -858, -278, 95, 400, 320]
+> 50.016000 .
+< 50.016000 s=0 id=-1 f1=0 T=0
+< 50.016000 s=0 id=2 x=979021 y=992443 f1=1 T=1
+> timers served up to 54.016000
+
+=== L+ a resolution of 0: open fails
+settings: ""
+> pad [-3678, 3934, 47, -2478, 2587, 0, 15] refuses grab None
+> open
+open failed: InvalidData
+> 50.000000 .
+
+=== L+ ABS_MT_SLOT maximum 40: slots beyond the count are ignored
+settings: ""
+> pad [-3678, 3934, 47, -2478, 2587, 44, 40] refuses grab None
+> open
+grab 1
+> 50.000000 s=0 id=1 maj=400 min=320 x=-2268 y=602 p=95 s=3 id=2 maj=400 min=320 x=-858 y=-278 p=95 s=15 id=3 maj=400 min=320 x=552 y=-718 p=95 .
+< 50.000000 s=0 id=1 x=949021 y=1012443 s=3 id=2 x=979021 y=992443 s=15 id=3 x=1009021 y=982443 f3=1 T=1 X=949021 Y=1012443
+> 50.008000 s=20 id=77 x=1022 y=-278 .
+> timers served up to 54.008000
+
+=== L+ ABS_MT_SLOT maximum 3: slots beyond the count are ignored
+settings: ""
+> pad [-3678, 3934, 47, -2478, 2587, 44, 3] refuses grab None
+> open
+grab 1
+> 50.000000 s=0 id=1 maj=400 min=320 x=-2268 y=602 p=95 s=3 id=2 maj=400 min=320 x=-858 y=-278 p=95 s=15 id=3 maj=400 min=320 x=552 y=-718 p=95 .
+< 50.000000 s=0 id=1 x=949021 y=1012443 s=3 id=2 x=979021 y=992443 f2=1 T=1 X=949021 Y=1012443
+> 50.008000 s=20 id=77 x=1022 y=-278 .
+> timers served up to 54.008000
+
+=== L+ ABS_MT_SLOT maximum -1: slots beyond the count are ignored
+settings: ""
+> pad [-3678, 3934, 47, -2478, 2587, 44, -1] refuses grab None
+> open
+grab 1
+> 50.000000 s=0 id=1 maj=400 min=320 x=-2268 y=602 p=95 s=3 id=2 maj=400 min=320 x=-858 y=-278 p=95 s=15 id=3 maj=400 min=320 x=552 y=-718 p=95 .
+> 50.008000 s=20 id=77 x=1022 y=-278 .
+> timers served up to 54.008000
+
+=== L+ the read-back fails at open
+settings: ""
+> read-back: slot 0, button false, error Some(5), slots
+> open
+grab 1
+grab 0
+open failed: InputOutputError
+> 50.000000 .
+
+=== L+ the read-back after lost events fails with errno 19
+settings: ""
+> open
+grab 1
+> 50.000000 s=0 id=1 maj=400 min=320 x=-858 y=-278 p=95 .
+< 50.000000 s=0 id=1 x=979021 y=992443 f1=1 T=1 X=979021 Y=992443
+> read-back: slot 0, button false, error Some(19), slots
+> 50.008000 DROP .
+grab 0
+unplugged
+< 50.008000 s=0 id=-1 f1=0 T=0
+grab 0
+> timers served up to 54.008000
+
+=== L+ the read-back after lost events fails with errno 22
+settings: ""
+> open
+grab 1
+> 50.000000 s=0 id=1 maj=400 min=320 x=-858 y=-278 p=95 .
+< 50.000000 s=0 id=1 x=979021 y=992443 f1=1 T=1 X=979021 Y=992443
+> read-back: slot 0, button false, error Some(22), slots
+> 50.008000 DROP .
+grab 0
+fatal: InvalidInput Some(22)
+
+=== L+ the next read fails with EBADF, then the pad is linked again
+settings: ""
+> open
+grab 1
+> 50.000000 s=0 id=1 maj=400 min=320 x=-858 y=-278 p=95 .
+< 50.000000 s=0 id=1 x=979021 y=992443 f1=1 T=1 X=979021 Y=992443
+> read fails with errno 9 at 50.008000
+grab 0
+unplugged
+< 50.008000 s=0 id=-1 f1=0 T=0
+grab 0
+> open
+grab 1
+> 50.008000 s=0 maj=400 min=320 x=-858 y=-278 p=95 .
+> timers served up to 54.008000
+
+=== L+ a fault between the two reports of one frame (a renewed contact)
+settings: ""
+> open
+grab 1
+> 50.000000 s=0 id=1 maj=400 min=320 x=-858 y=-278 p=95 .
+< 50.000000 s=0 id=1 x=979021 y=992443 f1=1 T=1 X=979021 Y=992443
+> the device fails at report 2 written from now
+> 50.008000 s=0 id=2 maj=400 min=320 x=-858 y=-278 p=95 .
+< 50.008000 s=0 id=-1 f1=0 T=0
+grab 0
+fatal: StorageFull Some(28)
+

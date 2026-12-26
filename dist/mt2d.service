@@ -1,0 +1,23 @@
+[Unit]
+Description=mt2d Magic Trackpad 2 pointer curve and scroll coasting
+PartOf=graphical-session.target
+After=graphical-session.target
+StartLimitIntervalSec=30
+StartLimitBurst=3
+
+[Service]
+Type=notify
+ExecStart=%h/.local/bin/mt2d run
+NotifyAccess=main
+WatchdogSec=5
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=yes
+RestrictAddressFamilies=AF_UNIX
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RestrictRealtime=yes
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=graphical-session.target

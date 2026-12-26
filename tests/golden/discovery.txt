@@ -1,0 +1,33 @@
+=== D1 two USB interfaces
+Candidate { node: "/dev/input/event6", name: "Apple Inc. Magic Trackpad", bus: 3, vendor: 1452, product: 613, interface_protocol: Some(0), usable: false }
+Candidate { node: "/dev/input/event7", name: "Apple Inc. Magic Trackpad", bus: 3, vendor: 1452, product: 613, interface_protocol: Some(2), usable: true }
+=== D2 Bluetooth
+Candidate { node: "/dev/input/event3", name: "Magic Trackpad", bus: 5, vendor: 76, product: 613, interface_protocol: None, usable: true }
+=== D3 the virtual device and another vendor
+=== D4 no multitouch X
+=== D5 numeric order
+Candidate { node: "/dev/input/event9", name: "nine", bus: 5, vendor: 76, product: 613, interface_protocol: None, usable: true }
+Candidate { node: "/dev/input/event10", name: "ten", bus: 5, vendor: 76, product: 613, interface_protocol: None, usable: true }
+Candidate { node: "/dev/input/event100", name: "hundred", bus: 5, vendor: 76, product: 613, interface_protocol: None, usable: true }
+=== odd names
+=== capabilities
+Candidate { node: "/dev/input/event1", name: "words", bus: 5, vendor: 76, product: 613, interface_protocol: None, usable: true }
+Candidate { node: "/dev/input/event3", name: "blank lines", bus: 5, vendor: 76, product: 613, interface_protocol: None, usable: true }
+Candidate { node: "/dev/input/event6", name: "bit 53 only", bus: 5, vendor: 76, product: 613, interface_protocol: None, usable: true }
+=== ids
+Candidate { node: "/dev/input/event1", name: "upper", bus: 5, vendor: 1452, product: 613, interface_protocol: None, usable: true }
+Candidate { node: "/dev/input/event4", name: "short bus", bus: 5, vendor: 76, product: 613, interface_protocol: None, usable: true }
+Candidate { node: "/dev/input/event6", name: "Bluetooth vendor on USB", bus: 3, vendor: 76, product: 613, interface_protocol: None, usable: false }
+Candidate { node: "/dev/input/event7", name: "USB vendor on Bluetooth", bus: 5, vendor: 1452, product: 613, interface_protocol: None, usable: true }
+=== names and protocols
+Candidate { node: "/dev/input/event1", name: "ctl\u{1b}[2Jname\r", bus: 3, vendor: 1452, product: 613, interface_protocol: Some(2), usable: true }
+Candidate { node: "/dev/input/event3", name: "", bus: 3, vendor: 1452, product: 613, interface_protocol: None, usable: false }
+Candidate { node: "/dev/input/event4", name: "p", bus: 3, vendor: 1452, product: 613, interface_protocol: Some(255), usable: false }
+Candidate { node: "/dev/input/event5", name: "q", bus: 3, vendor: 1452, product: 613, interface_protocol: Some(1), usable: false }
+Candidate { node: "/dev/input/event6", name: "r", bus: 3, vendor: 1452, product: 613, interface_protocol: None, usable: false }
+=== no class/input
+=== class/input is a file
+=== an event without a device
+=== a dangling device link
+=== no newline after the ids
+Candidate { node: "/dev/input/event1", name: "bare", bus: 5, vendor: 76, product: 613, interface_protocol: None, usable: true }

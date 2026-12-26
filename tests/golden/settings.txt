@@ -1,0 +1,267 @@
+=== empty
+text (0 bytes): ""
+Settings { pointer_tracking: 0.6875, pointer_rate_ratio: 1.0, pointer_dpi: 96.0, pointer_scale: 1.0, pointer_flat_factor: 1.0, fresh_guard_ms: 200.0, fresh_guard_mm: 1.6, contact_down_size: 20.0, contact_up_size: 10.0, reject_palm_size: 900.0, lift_hold_size: 0.0, lift_hold_pressure: 0.0, button_freeze_fingers: false, pad_flip: false, coast_use: true, coast_time_constant_ms: 500.0, coast_launch_speed: 40.0, coast_end_speed: 3.0, coast_pause_ms: 60.0, coast_rest_ms: 120.0 }
+=== P2 out of range
+text (19 bytes): "pointer.scale = 99\n"
+warning: line 1: pointer.scale = 99 is outside 0.2 – 4; set to 4
+Settings { pointer_tracking: 0.6875, pointer_rate_ratio: 1.0, pointer_dpi: 96.0, pointer_scale: 4.0, pointer_flat_factor: 1.0, fresh_guard_ms: 200.0, fresh_guard_mm: 1.6, contact_down_size: 20.0, contact_up_size: 10.0, reject_palm_size: 900.0, lift_hold_size: 0.0, lift_hold_pressure: 0.0, button_freeze_fingers: false, pad_flip: false, coast_use: true, coast_time_constant_ms: 500.0, coast_launch_speed: 40.0, coast_end_speed: 3.0, coast_pause_ms: 60.0, coast_rest_ms: 120.0 }
+=== P3 bad word, unknown name, no =
+text (44 bytes): "pad.flip = sideways\nnonsense = 1\njust words\n"
+warning: line 1: pad.flip takes on or off, not "sideways"
+warning: line 2: unknown setting "nonsense"
+warning: line 3: expected "name = value"
+Settings { pointer_tracking: 0.6875, pointer_rate_ratio: 1.0, pointer_dpi: 96.0, pointer_scale: 1.0, pointer_flat_factor: 1.0, fresh_guard_ms: 200.0, fresh_guard_mm: 1.6, contact_down_size: 20.0, contact_up_size: 10.0, reject_palm_size: 900.0, lift_hold_size: 0.0, lift_hold_pressure: 0.0, button_freeze_fingers: false, pad_flip: false, coast_use: true, coast_time_constant_ms: 500.0, coast_launch_speed: 40.0, coast_end_speed: 3.0, coast_pause_ms: 60.0, coast_rest_ms: 120.0 }
+=== P4 comments and spaces
+text (60 bytes): "  pad.flip   =   on   # comment\n# a comment\n\n\tcoast.use=off\n"
+Settings { pointer_tracking: 0.6875, pointer_rate_ratio: 1.0, pointer_dpi: 96.0, pointer_scale: 1.0, pointer_flat_factor: 1.0, fresh_guard_ms: 200.0, fresh_guard_mm: 1.6, contact_down_size: 20.0, contact_up_size: 10.0, reject_palm_size: 900.0, lift_hold_size: 0.0, lift_hold_pressure: 0.0, button_freeze_fingers: false, pad_flip: true, coast_use: false, coast_time_constant_ms: 500.0, coast_launch_speed: 40.0, coast_end_speed: 3.0, coast_pause_ms: 60.0, coast_rest_ms: 120.0 }
+=== P5 the same name twice
+text (36 bytes): "pointer.dpi = 100\npointer.dpi = 200\n"
+Settings { pointer_tracking: 0.6875, pointer_rate_ratio: 1.0, pointer_dpi: 200.0, pointer_scale: 1.0, pointer_flat_factor: 1.0, fresh_guard_ms: 200.0, fresh_guard_mm: 1.6, contact_down_size: 20.0, contact_up_size: 10.0, reject_palm_size: 900.0, lift_hold_size: 0.0, lift_hold_pressure: 0.0, button_freeze_fingers: false, pad_flip: false, coast_use: true, coast_time_constant_ms: 500.0, coast_launch_speed: 40.0, coast_end_speed: 3.0, coast_pause_ms: 60.0, coast_rest_ms: 120.0 }
+=== up_size above down_size
+text (44 bytes): "contact.down_size = 15\ncontact.up_size = 30\n"
+warning: contact.up_size is larger than contact.down_size; set to 15
+Settings { pointer_tracking: 0.6875, pointer_rate_ratio: 1.0, pointer_dpi: 96.0, pointer_scale: 1.0, pointer_flat_factor: 1.0, fresh_guard_ms: 200.0, fresh_guard_mm: 1.6, contact_down_size: 15.0, contact_up_size: 15.0, reject_palm_size: 900.0, lift_hold_size: 0.0, lift_hold_pressure: 0.0, button_freeze_fingers: false, pad_flip: false, coast_use: true, coast_time_constant_ms: 500.0, coast_launch_speed: 40.0, coast_end_speed: 3.0, coast_pause_ms: 60.0, coast_rest_ms: 120.0 }
+=== up_size above a clamped down_size
+text (46 bytes): "contact.down_size = -5\ncontact.up_size = 2000\n"
+warning: line 1: contact.down_size = -5 is outside 0 – 1020; set to 0
+warning: line 2: contact.up_size = 2000 is outside 0 – 1020; set to 1020
+warning: contact.up_size is larger than contact.down_size; set to 0
+Settings { pointer_tracking: 0.6875, pointer_rate_ratio: 1.0, pointer_dpi: 96.0, pointer_scale: 1.0, pointer_flat_factor: 1.0, fresh_guard_ms: 200.0, fresh_guard_mm: 1.6, contact_down_size: 0.0, contact_up_size: 0.0, reject_palm_size: 900.0, lift_hold_size: 0.0, lift_hold_pressure: 0.0, button_freeze_fingers: false, pad_flip: false, coast_use: true, coast_time_constant_ms: 500.0, coast_launch_speed: 40.0, coast_end_speed: 3.0, coast_pause_ms: 60.0, coast_rest_ms: 120.0 }
+=== numbers
+text (187 bytes): "pointer.dpi = +100\npointer.scale = 1.\npointer.tracking = .5\npointer.rate_ratio = 1e0\nfresh.guard_mm = 0x5\ncoast.rest_ms = -0\ncoast.pause_ms = 007\ncoast.end_speed = 1.50000000000000000001\n"
+warning: line 2: pointer.scale takes a decimal number, not "1."
+warning: line 3: pointer.tracking takes a decimal number, not ".5"
+warning: line 4: pointer.rate_ratio takes a decimal number, not "1e0"
+warning: line 5: fresh.guard_mm takes a decimal number, not "0x5"
+warning: line 7: coast.pause_ms = 007 is outside 20 – 250; set to 20
+Settings { pointer_tracking: 0.6875, pointer_rate_ratio: 1.0, pointer_dpi: 100.0, pointer_scale: 1.0, pointer_flat_factor: 1.0, fresh_guard_ms: 200.0, fresh_guard_mm: 1.6, contact_down_size: 20.0, contact_up_size: 10.0, reject_palm_size: 900.0, lift_hold_size: 0.0, lift_hold_pressure: 0.0, button_freeze_fingers: false, pad_flip: false, coast_use: true, coast_time_constant_ms: 500.0, coast_launch_speed: 40.0, coast_end_speed: 1.5, coast_pause_ms: 20.0, coast_rest_ms: -0.0 }
+=== odd numbers
+text (154 bytes): "pointer.dpi = inf\npointer.scale = NaN\npointer.tracking = ١\nfresh.guard_ms = 1 000\nfresh.guard_mm = 2,5\ncoast.rest_ms = --1\ncoast.use = ON\npad.flip = On \n"
+warning: line 1: pointer.dpi takes a decimal number, not "inf"
+warning: line 2: pointer.scale takes a decimal number, not "NaN"
+warning: line 3: pointer.tracking takes a decimal number, not "١"
+warning: line 4: fresh.guard_ms takes a decimal number, not "1 000"
+warning: line 5: fresh.guard_mm takes a decimal number, not "2,5"
+warning: line 6: coast.rest_ms takes a decimal number, not "--1"
+warning: line 7: coast.use takes on or off, not "ON"
+warning: line 8: pad.flip takes on or off, not "On"
+Settings { pointer_tracking: 0.6875, pointer_rate_ratio: 1.0, pointer_dpi: 96.0, pointer_scale: 1.0, pointer_flat_factor: 1.0, fresh_guard_ms: 200.0, fresh_guard_mm: 1.6, contact_down_size: 20.0, contact_up_size: 10.0, reject_palm_size: 900.0, lift_hold_size: 0.0, lift_hold_pressure: 0.0, button_freeze_fingers: false, pad_flip: false, coast_use: true, coast_time_constant_ms: 500.0, coast_launch_speed: 40.0, coast_end_speed: 3.0, coast_pause_ms: 60.0, coast_rest_ms: 120.0 }
+=== empty values and names
+text (48 bytes): "pointer.dpi =\n= 5\n=\n # \npointer.dpi = # nothing\n"
+warning: line 1: pointer.dpi takes a decimal number, not ""
+warning: line 2: unknown setting ""
+warning: line 3: unknown setting ""
+warning: line 5: pointer.dpi takes a decimal number, not ""
+Settings { pointer_tracking: 0.6875, pointer_rate_ratio: 1.0, pointer_dpi: 96.0, pointer_scale: 1.0, pointer_flat_factor: 1.0, fresh_guard_ms: 200.0, fresh_guard_mm: 1.6, contact_down_size: 20.0, contact_up_size: 10.0, reject_palm_size: 900.0, lift_hold_size: 0.0, lift_hold_pressure: 0.0, button_freeze_fingers: false, pad_flip: false, coast_use: true, coast_time_constant_ms: 500.0, coast_launch_speed: 40.0, coast_end_speed: 3.0, coast_pause_ms: 60.0, coast_rest_ms: 120.0 }
+=== several = and #
+text (69 bytes): "pointer.dpi = 100 = 200\npad.flip = on#off\ncoast.use = off # on = yes\n"
+warning: line 1: pointer.dpi takes a decimal number, not "100 = 200"
+Settings { pointer_tracking: 0.6875, pointer_rate_ratio: 1.0, pointer_dpi: 96.0, pointer_scale: 1.0, pointer_flat_factor: 1.0, fresh_guard_ms: 200.0, fresh_guard_mm: 1.6, contact_down_size: 20.0, contact_up_size: 10.0, reject_palm_size: 900.0, lift_hold_size: 0.0, lift_hold_pressure: 0.0, button_freeze_fingers: false, pad_flip: true, coast_use: false, coast_time_constant_ms: 500.0, coast_launch_speed: 40.0, coast_end_speed: 3.0, coast_pause_ms: 60.0, coast_rest_ms: 120.0 }
+=== case and dots
+text (74 bytes): "Pointer.DPI = 100\npointer_dpi = 100\npointer. dpi = 100\n.pointer.dpi = 100\n"
+warning: line 1: unknown setting "Pointer.DPI"
+warning: line 2: unknown setting "pointer_dpi"
+warning: line 3: unknown setting "pointer. dpi"
+warning: line 4: unknown setting ".pointer.dpi"
+Settings { pointer_tracking: 0.6875, pointer_rate_ratio: 1.0, pointer_dpi: 96.0, pointer_scale: 1.0, pointer_flat_factor: 1.0, fresh_guard_ms: 200.0, fresh_guard_mm: 1.6, contact_down_size: 20.0, contact_up_size: 10.0, reject_palm_size: 900.0, lift_hold_size: 0.0, lift_hold_pressure: 0.0, button_freeze_fingers: false, pad_flip: false, coast_use: true, coast_time_constant_ms: 500.0, coast_launch_speed: 40.0, coast_end_speed: 3.0, coast_pause_ms: 60.0, coast_rest_ms: 120.0 }
+=== control characters
+text (97 bytes): "pointer.dpi\u{7} = 100\npad.flip = o\u{1b}[2Jn\ncoast.use = off\r\npointer.scale = 2\0\n\u{feff}pointer.tracking = 1\n"
+warning: line 1: unknown setting "pointer.dpi\u{7}"
+warning: line 2: pad.flip takes on or off, not "o\u{1b}[2Jn"
+warning: line 4: pointer.scale takes a decimal number, not "2\0"
+warning: line 5: unknown setting "\u{feff}pointer.tracking"
+Settings { pointer_tracking: 0.6875, pointer_rate_ratio: 1.0, pointer_dpi: 96.0, pointer_scale: 1.0, pointer_flat_factor: 1.0, fresh_guard_ms: 200.0, fresh_guard_mm: 1.6, contact_down_size: 20.0, contact_up_size: 10.0, reject_palm_size: 900.0, lift_hold_size: 0.0, lift_hold_pressure: 0.0, button_freeze_fingers: false, pad_flip: false, coast_use: false, coast_time_constant_ms: 500.0, coast_launch_speed: 40.0, coast_end_speed: 3.0, coast_pause_ms: 60.0, coast_rest_ms: 120.0 }
+=== CRLF lines
+text (36 bytes): "pointer.dpi = 120\r\ncoast.use = off\r\n"
+Settings { pointer_tracking: 0.6875, pointer_rate_ratio: 1.0, pointer_dpi: 120.0, pointer_scale: 1.0, pointer_flat_factor: 1.0, fresh_guard_ms: 200.0, fresh_guard_mm: 1.6, contact_down_size: 20.0, contact_up_size: 10.0, reject_palm_size: 900.0, lift_hold_size: 0.0, lift_hold_pressure: 0.0, button_freeze_fingers: false, pad_flip: false, coast_use: false, coast_time_constant_ms: 500.0, coast_launch_speed: 40.0, coast_end_speed: 3.0, coast_pause_ms: 60.0, coast_rest_ms: 120.0 }
+=== no final newline
+text (17 bytes): "pointer.dpi = 130"
+Settings { pointer_tracking: 0.6875, pointer_rate_ratio: 1.0, pointer_dpi: 130.0, pointer_scale: 1.0, pointer_flat_factor: 1.0, fresh_guard_ms: 200.0, fresh_guard_mm: 1.6, contact_down_size: 20.0, contact_up_size: 10.0, reject_palm_size: 900.0, lift_hold_size: 0.0, lift_hold_pressure: 0.0, button_freeze_fingers: false, pad_flip: false, coast_use: true, coast_time_constant_ms: 500.0, coast_launch_speed: 40.0, coast_end_speed: 3.0, coast_pause_ms: 60.0, coast_rest_ms: 120.0 }
+=== a long line
+text (5015 bytes): "pointer.dpi = 9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999"
+warning: line 1: pointer.dpi = 99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999 is outside 48 – 384; set to 384
+Settings { pointer_tracking: 0.6875, pointer_rate_ratio: 1.0, pointer_dpi: 384.0, pointer_scale: 1.0, pointer_flat_factor: 1.0, fresh_guard_ms: 200.0, fresh_guard_mm: 1.6, contact_down_size: 20.0, contact_up_size: 10.0, reject_palm_size: 900.0, lift_hold_size: 0.0, lift_hold_pressure: 0.0, button_freeze_fingers: false, pad_flip: false, coast_use: true, coast_time_constant_ms: 500.0, coast_launch_speed: 40.0, coast_end_speed: 3.0, coast_pause_ms: 60.0, coast_rest_ms: 120.0 }
+=== whole-number settings keep fractions
+text (51 bytes): "contact.down_size = 20.75\nlift.hold_pressure = 0.5\n"
+Settings { pointer_tracking: 0.6875, pointer_rate_ratio: 1.0, pointer_dpi: 96.0, pointer_scale: 1.0, pointer_flat_factor: 1.0, fresh_guard_ms: 200.0, fresh_guard_mm: 1.6, contact_down_size: 20.75, contact_up_size: 10.0, reject_palm_size: 900.0, lift_hold_size: 0.0, lift_hold_pressure: 0.5, button_freeze_fingers: false, pad_flip: false, coast_use: true, coast_time_constant_ms: 500.0, coast_launch_speed: 40.0, coast_end_speed: 3.0, coast_pause_ms: 60.0, coast_rest_ms: 120.0 }
+=== pointer.tracking at and beyond its limits
+text (169 bytes): "pointer.tracking = -0.875\npointer.tracking = 0.125\npointer.tracking = 1.5625\npointer.tracking = 3\npointer.tracking = 4\npointer.tracking = 0.124\npointer.tracking = 3.001\n"
+warning: line 1: pointer.tracking = -0.875 is outside 0.125 – 3; set to 0.125
+warning: line 5: pointer.tracking = 4 is outside 0.125 – 3; set to 3
+warning: line 6: pointer.tracking = 0.124 is outside 0.125 – 3; set to 0.125
+warning: line 7: pointer.tracking = 3.001 is outside 0.125 – 3; set to 3
+Settings { pointer_tracking: 3.0, pointer_rate_ratio: 1.0, pointer_dpi: 96.0, pointer_scale: 1.0, pointer_flat_factor: 1.0, fresh_guard_ms: 200.0, fresh_guard_mm: 1.6, contact_down_size: 20.0, contact_up_size: 10.0, reject_palm_size: 900.0, lift_hold_size: 0.0, lift_hold_pressure: 0.0, button_freeze_fingers: false, pad_flip: false, coast_use: true, coast_time_constant_ms: 500.0, coast_launch_speed: 40.0, coast_end_speed: 3.0, coast_pause_ms: 60.0, coast_rest_ms: 120.0 }
+=== pointer.rate_ratio at and beyond its limits
+text (180 bytes): "pointer.rate_ratio = -0.75\npointer.rate_ratio = 0.25\npointer.rate_ratio = 1.125\npointer.rate_ratio = 2\npointer.rate_ratio = 3\npointer.rate_ratio = 0.249\npointer.rate_ratio = 2.001\n"
+warning: line 1: pointer.rate_ratio = -0.75 is outside 0.25 – 2; set to 0.25
+warning: line 5: pointer.rate_ratio = 3 is outside 0.25 – 2; set to 2
+warning: line 6: pointer.rate_ratio = 0.249 is outside 0.25 – 2; set to 0.25
+warning: line 7: pointer.rate_ratio = 2.001 is outside 0.25 – 2; set to 2
+Settings { pointer_tracking: 0.6875, pointer_rate_ratio: 2.0, pointer_dpi: 96.0, pointer_scale: 1.0, pointer_flat_factor: 1.0, fresh_guard_ms: 200.0, fresh_guard_mm: 1.6, contact_down_size: 20.0, contact_up_size: 10.0, reject_palm_size: 900.0, lift_hold_size: 0.0, lift_hold_pressure: 0.0, button_freeze_fingers: false, pad_flip: false, coast_use: true, coast_time_constant_ms: 500.0, coast_launch_speed: 40.0, coast_end_speed: 3.0, coast_pause_ms: 60.0, coast_rest_ms: 120.0 }
+=== pointer.dpi at and beyond its limits
+text (131 bytes): "pointer.dpi = 47\npointer.dpi = 48\npointer.dpi = 216\npointer.dpi = 384\npointer.dpi = 385\npointer.dpi = 47.999\npointer.dpi = 384.001\n"
+warning: line 1: pointer.dpi = 47 is outside 48 – 384; set to 48
+warning: line 5: pointer.dpi = 385 is outside 48 – 384; set to 384
+warning: line 6: pointer.dpi = 47.999 is outside 48 – 384; set to 48
+warning: line 7: pointer.dpi = 384.001 is outside 48 – 384; set to 384
+Settings { pointer_tracking: 0.6875, pointer_rate_ratio: 1.0, pointer_dpi: 384.0, pointer_scale: 1.0, pointer_flat_factor: 1.0, fresh_guard_ms: 200.0, fresh_guard_mm: 1.6, contact_down_size: 20.0, contact_up_size: 10.0, reject_palm_size: 900.0, lift_hold_size: 0.0, lift_hold_pressure: 0.0, button_freeze_fingers: false, pad_flip: false, coast_use: true, coast_time_constant_ms: 500.0, coast_launch_speed: 40.0, coast_end_speed: 3.0, coast_pause_ms: 60.0, coast_rest_ms: 120.0 }
+=== pointer.scale at and beyond its limits
+text (141 bytes): "pointer.scale = -0.8\npointer.scale = 0.2\npointer.scale = 2.1\npointer.scale = 4\npointer.scale = 5\npointer.scale = 0.199\npointer.scale = 4.001\n"
+warning: line 1: pointer.scale = -0.8 is outside 0.2 – 4; set to 0.2
+warning: line 5: pointer.scale = 5 is outside 0.2 – 4; set to 4
+warning: line 6: pointer.scale = 0.199 is outside 0.2 – 4; set to 0.2
+warning: line 7: pointer.scale = 4.001 is outside 0.2 – 4; set to 4
+Settings { pointer_tracking: 0.6875, pointer_rate_ratio: 1.0, pointer_dpi: 96.0, pointer_scale: 4.0, pointer_flat_factor: 1.0, fresh_guard_ms: 200.0, fresh_guard_mm: 1.6, contact_down_size: 20.0, contact_up_size: 10.0, reject_palm_size: 900.0, lift_hold_size: 0.0, lift_hold_pressure: 0.0, button_freeze_fingers: false, pad_flip: false, coast_use: true, coast_time_constant_ms: 500.0, coast_launch_speed: 40.0, coast_end_speed: 3.0, coast_pause_ms: 60.0, coast_rest_ms: 120.0 }
+=== pointer.flat_factor at and beyond its limits
+text (190 bytes): "pointer.flat_factor = -0.995\npointer.flat_factor = 0.005\npointer.flat_factor = 1.0025\npointer.flat_factor = 2\npointer.flat_factor = 3\npointer.flat_factor = 0.004\npointer.flat_factor = 2.001\n"
+warning: line 1: pointer.flat_factor = -0.995 is outside 0.005 – 2; set to 0.005
+warning: line 5: pointer.flat_factor = 3 is outside 0.005 – 2; set to 2
+warning: line 6: pointer.flat_factor = 0.004 is outside 0.005 – 2; set to 0.005
+warning: line 7: pointer.flat_factor = 2.001 is outside 0.005 – 2; set to 2
+Settings { pointer_tracking: 0.6875, pointer_rate_ratio: 1.0, pointer_dpi: 96.0, pointer_scale: 1.0, pointer_flat_factor: 2.0, fresh_guard_ms: 200.0, fresh_guard_mm: 1.6, contact_down_size: 20.0, contact_up_size: 10.0, reject_palm_size: 900.0, lift_hold_size: 0.0, lift_hold_pressure: 0.0, button_freeze_fingers: false, pad_flip: false, coast_use: true, coast_time_constant_ms: 500.0, coast_launch_speed: 40.0, coast_end_speed: 3.0, coast_pause_ms: 60.0, coast_rest_ms: 120.0 }
+=== fresh.guard_ms at and beyond its limits
+text (155 bytes): "fresh.guard_ms = -1\nfresh.guard_ms = 0\nfresh.guard_ms = 1000\nfresh.guard_ms = 2000\nfresh.guard_ms = 2001\nfresh.guard_ms = -0.001\nfresh.guard_ms = 2000.001\n"
+warning: line 1: fresh.guard_ms = -1 is outside 0 – 2000; set to 0
+warning: line 5: fresh.guard_ms = 2001 is outside 0 – 2000; set to 2000
+warning: line 6: fresh.guard_ms = -0.001 is outside 0 – 2000; set to 0
+warning: line 7: fresh.guard_ms = 2000.001 is outside 0 – 2000; set to 2000
+Settings { pointer_tracking: 0.6875, pointer_rate_ratio: 1.0, pointer_dpi: 96.0, pointer_scale: 1.0, pointer_flat_factor: 1.0, fresh_guard_ms: 2000.0, fresh_guard_mm: 1.6, contact_down_size: 20.0, contact_up_size: 10.0, reject_palm_size: 900.0, lift_hold_size: 0.0, lift_hold_pressure: 0.0, button_freeze_fingers: false, pad_flip: false, coast_use: true, coast_time_constant_ms: 500.0, coast_launch_speed: 40.0, coast_end_speed: 3.0, coast_pause_ms: 60.0, coast_rest_ms: 120.0 }
+=== fresh.guard_mm at and beyond its limits
+text (152 bytes): "fresh.guard_mm = -0.5\nfresh.guard_mm = 0.5\nfresh.guard_mm = 5.25\nfresh.guard_mm = 10\nfresh.guard_mm = 11\nfresh.guard_mm = 0.499\nfresh.guard_mm = 10.001\n"
+warning: line 1: fresh.guard_mm = -0.5 is outside 0.5 – 10; set to 0.5
+warning: line 5: fresh.guard_mm = 11 is outside 0.5 – 10; set to 10
+warning: line 6: fresh.guard_mm = 0.499 is outside 0.5 – 10; set to 0.5
+warning: line 7: fresh.guard_mm = 10.001 is outside 0.5 – 10; set to 10
+Settings { pointer_tracking: 0.6875, pointer_rate_ratio: 1.0, pointer_dpi: 96.0, pointer_scale: 1.0, pointer_flat_factor: 1.0, fresh_guard_ms: 200.0, fresh_guard_mm: 10.0, contact_down_size: 20.0, contact_up_size: 10.0, reject_palm_size: 900.0, lift_hold_size: 0.0, lift_hold_pressure: 0.0, button_freeze_fingers: false, pad_flip: false, coast_use: true, coast_time_constant_ms: 500.0, coast_launch_speed: 40.0, coast_end_speed: 3.0, coast_pause_ms: 60.0, coast_rest_ms: 120.0 }
+=== contact.down_size at and beyond its limits
+text (175 bytes): "contact.down_size = -1\ncontact.down_size = 0\ncontact.down_size = 510\ncontact.down_size = 1020\ncontact.down_size = 1021\ncontact.down_size = -0.001\ncontact.down_size = 1020.001\n"
+warning: line 1: contact.down_size = -1 is outside 0 – 1020; set to 0
+warning: line 5: contact.down_size = 1021 is outside 0 – 1020; set to 1020
+warning: line 6: contact.down_size = -0.001 is outside 0 – 1020; set to 0
+warning: line 7: contact.down_size = 1020.001 is outside 0 – 1020; set to 1020
+Settings { pointer_tracking: 0.6875, pointer_rate_ratio: 1.0, pointer_dpi: 96.0, pointer_scale: 1.0, pointer_flat_factor: 1.0, fresh_guard_ms: 200.0, fresh_guard_mm: 1.6, contact_down_size: 1020.0, contact_up_size: 10.0, reject_palm_size: 900.0, lift_hold_size: 0.0, lift_hold_pressure: 0.0, button_freeze_fingers: false, pad_flip: false, coast_use: true, coast_time_constant_ms: 500.0, coast_launch_speed: 40.0, coast_end_speed: 3.0, coast_pause_ms: 60.0, coast_rest_ms: 120.0 }
+=== contact.up_size at and beyond its limits
+text (161 bytes): "contact.up_size = -1\ncontact.up_size = 0\ncontact.up_size = 510\ncontact.up_size = 1020\ncontact.up_size = 1021\ncontact.up_size = -0.001\ncontact.up_size = 1020.001\n"
+warning: line 1: contact.up_size = -1 is outside 0 – 1020; set to 0
+warning: line 5: contact.up_size = 1021 is outside 0 – 1020; set to 1020
+warning: line 6: contact.up_size = -0.001 is outside 0 – 1020; set to 0
+warning: line 7: contact.up_size = 1020.001 is outside 0 – 1020; set to 1020
+warning: contact.up_size is larger than contact.down_size; set to 20
+Settings { pointer_tracking: 0.6875, pointer_rate_ratio: 1.0, pointer_dpi: 96.0, pointer_scale: 1.0, pointer_flat_factor: 1.0, fresh_guard_ms: 200.0, fresh_guard_mm: 1.6, contact_down_size: 20.0, contact_up_size: 20.0, reject_palm_size: 900.0, lift_hold_size: 0.0, lift_hold_pressure: 0.0, button_freeze_fingers: false, pad_flip: false, coast_use: true, coast_time_constant_ms: 500.0, coast_launch_speed: 40.0, coast_end_speed: 3.0, coast_pause_ms: 60.0, coast_rest_ms: 120.0 }
+=== reject.palm_size at and beyond its limits
+text (168 bytes): "reject.palm_size = -1\nreject.palm_size = 0\nreject.palm_size = 510\nreject.palm_size = 1020\nreject.palm_size = 1021\nreject.palm_size = -0.001\nreject.palm_size = 1020.001\n"
+warning: line 1: reject.palm_size = -1 is outside 0 – 1020; set to 0
+warning: line 5: reject.palm_size = 1021 is outside 0 – 1020; set to 1020
+warning: line 6: reject.palm_size = -0.001 is outside 0 – 1020; set to 0
+warning: line 7: reject.palm_size = 1020.001 is outside 0 – 1020; set to 1020
+Settings { pointer_tracking: 0.6875, pointer_rate_ratio: 1.0, pointer_dpi: 96.0, pointer_scale: 1.0, pointer_flat_factor: 1.0, fresh_guard_ms: 200.0, fresh_guard_mm: 1.6, contact_down_size: 20.0, contact_up_size: 10.0, reject_palm_size: 1020.0, lift_hold_size: 0.0, lift_hold_pressure: 0.0, button_freeze_fingers: false, pad_flip: false, coast_use: true, coast_time_constant_ms: 500.0, coast_launch_speed: 40.0, coast_end_speed: 3.0, coast_pause_ms: 60.0, coast_rest_ms: 120.0 }
+=== lift.hold_size at and beyond its limits
+text (154 bytes): "lift.hold_size = -1\nlift.hold_size = 0\nlift.hold_size = 510\nlift.hold_size = 1020\nlift.hold_size = 1021\nlift.hold_size = -0.001\nlift.hold_size = 1020.001\n"
+warning: line 1: lift.hold_size = -1 is outside 0 – 1020; set to 0
+warning: line 5: lift.hold_size = 1021 is outside 0 – 1020; set to 1020
+warning: line 6: lift.hold_size = -0.001 is outside 0 – 1020; set to 0
+warning: line 7: lift.hold_size = 1020.001 is outside 0 – 1020; set to 1020
+Settings { pointer_tracking: 0.6875, pointer_rate_ratio: 1.0, pointer_dpi: 96.0, pointer_scale: 1.0, pointer_flat_factor: 1.0, fresh_guard_ms: 200.0, fresh_guard_mm: 1.6, contact_down_size: 20.0, contact_up_size: 10.0, reject_palm_size: 900.0, lift_hold_size: 1020.0, lift_hold_pressure: 0.0, button_freeze_fingers: false, pad_flip: false, coast_use: true, coast_time_constant_ms: 500.0, coast_launch_speed: 40.0, coast_end_speed: 3.0, coast_pause_ms: 60.0, coast_rest_ms: 120.0 }
+=== lift.hold_pressure at and beyond its limits
+text (181 bytes): "lift.hold_pressure = -1\nlift.hold_pressure = 0\nlift.hold_pressure = 126.5\nlift.hold_pressure = 253\nlift.hold_pressure = 254\nlift.hold_pressure = -0.001\nlift.hold_pressure = 253.001\n"
+warning: line 1: lift.hold_pressure = -1 is outside 0 – 253; set to 0
+warning: line 5: lift.hold_pressure = 254 is outside 0 – 253; set to 253
+warning: line 6: lift.hold_pressure = -0.001 is outside 0 – 253; set to 0
+warning: line 7: lift.hold_pressure = 253.001 is outside 0 – 253; set to 253
+Settings { pointer_tracking: 0.6875, pointer_rate_ratio: 1.0, pointer_dpi: 96.0, pointer_scale: 1.0, pointer_flat_factor: 1.0, fresh_guard_ms: 200.0, fresh_guard_mm: 1.6, contact_down_size: 20.0, contact_up_size: 10.0, reject_palm_size: 900.0, lift_hold_size: 0.0, lift_hold_pressure: 253.0, button_freeze_fingers: false, pad_flip: false, coast_use: true, coast_time_constant_ms: 500.0, coast_launch_speed: 40.0, coast_end_speed: 3.0, coast_pause_ms: 60.0, coast_rest_ms: 120.0 }
+=== coast.time_constant_ms at and beyond its limits
+text (213 bytes): "coast.time_constant_ms = 99\ncoast.time_constant_ms = 100\ncoast.time_constant_ms = 1050\ncoast.time_constant_ms = 2000\ncoast.time_constant_ms = 2001\ncoast.time_constant_ms = 99.999\ncoast.time_constant_ms = 2000.001\n"
+warning: line 1: coast.time_constant_ms = 99 is outside 100 – 2000; set to 100
+warning: line 5: coast.time_constant_ms = 2001 is outside 100 – 2000; set to 2000
+warning: line 6: coast.time_constant_ms = 99.999 is outside 100 – 2000; set to 100
+warning: line 7: coast.time_constant_ms = 2000.001 is outside 100 – 2000; set to 2000
+Settings { pointer_tracking: 0.6875, pointer_rate_ratio: 1.0, pointer_dpi: 96.0, pointer_scale: 1.0, pointer_flat_factor: 1.0, fresh_guard_ms: 200.0, fresh_guard_mm: 1.6, contact_down_size: 20.0, contact_up_size: 10.0, reject_palm_size: 900.0, lift_hold_size: 0.0, lift_hold_pressure: 0.0, button_freeze_fingers: false, pad_flip: false, coast_use: true, coast_time_constant_ms: 2000.0, coast_launch_speed: 40.0, coast_end_speed: 3.0, coast_pause_ms: 60.0, coast_rest_ms: 120.0 }
+=== coast.launch_speed at and beyond its limits
+text (178 bytes): "coast.launch_speed = 9\ncoast.launch_speed = 10\ncoast.launch_speed = 155\ncoast.launch_speed = 300\ncoast.launch_speed = 301\ncoast.launch_speed = 9.999\ncoast.launch_speed = 300.001\n"
+warning: line 1: coast.launch_speed = 9 is outside 10 – 300; set to 10
+warning: line 5: coast.launch_speed = 301 is outside 10 – 300; set to 300
+warning: line 6: coast.launch_speed = 9.999 is outside 10 – 300; set to 10
+warning: line 7: coast.launch_speed = 300.001 is outside 10 – 300; set to 300
+Settings { pointer_tracking: 0.6875, pointer_rate_ratio: 1.0, pointer_dpi: 96.0, pointer_scale: 1.0, pointer_flat_factor: 1.0, fresh_guard_ms: 200.0, fresh_guard_mm: 1.6, contact_down_size: 20.0, contact_up_size: 10.0, reject_palm_size: 900.0, lift_hold_size: 0.0, lift_hold_pressure: 0.0, button_freeze_fingers: false, pad_flip: false, coast_use: true, coast_time_constant_ms: 500.0, coast_launch_speed: 300.0, coast_end_speed: 3.0, coast_pause_ms: 60.0, coast_rest_ms: 120.0 }
+=== coast.end_speed at and beyond its limits
+text (154 bytes): "coast.end_speed = 0\ncoast.end_speed = 1\ncoast.end_speed = 15.5\ncoast.end_speed = 30\ncoast.end_speed = 31\ncoast.end_speed = 0.999\ncoast.end_speed = 30.001\n"
+warning: line 1: coast.end_speed = 0 is outside 1 – 30; set to 1
+warning: line 5: coast.end_speed = 31 is outside 1 – 30; set to 30
+warning: line 6: coast.end_speed = 0.999 is outside 1 – 30; set to 1
+warning: line 7: coast.end_speed = 30.001 is outside 1 – 30; set to 30
+Settings { pointer_tracking: 0.6875, pointer_rate_ratio: 1.0, pointer_dpi: 96.0, pointer_scale: 1.0, pointer_flat_factor: 1.0, fresh_guard_ms: 200.0, fresh_guard_mm: 1.6, contact_down_size: 20.0, contact_up_size: 10.0, reject_palm_size: 900.0, lift_hold_size: 0.0, lift_hold_pressure: 0.0, button_freeze_fingers: false, pad_flip: false, coast_use: true, coast_time_constant_ms: 500.0, coast_launch_speed: 40.0, coast_end_speed: 30.0, coast_pause_ms: 60.0, coast_rest_ms: 120.0 }
+=== coast.pause_ms at and beyond its limits
+text (152 bytes): "coast.pause_ms = 19\ncoast.pause_ms = 20\ncoast.pause_ms = 135\ncoast.pause_ms = 250\ncoast.pause_ms = 251\ncoast.pause_ms = 19.999\ncoast.pause_ms = 250.001\n"
+warning: line 1: coast.pause_ms = 19 is outside 20 – 250; set to 20
+warning: line 5: coast.pause_ms = 251 is outside 20 – 250; set to 250
+warning: line 6: coast.pause_ms = 19.999 is outside 20 – 250; set to 20
+warning: line 7: coast.pause_ms = 250.001 is outside 20 – 250; set to 250
+Settings { pointer_tracking: 0.6875, pointer_rate_ratio: 1.0, pointer_dpi: 96.0, pointer_scale: 1.0, pointer_flat_factor: 1.0, fresh_guard_ms: 200.0, fresh_guard_mm: 1.6, contact_down_size: 20.0, contact_up_size: 10.0, reject_palm_size: 900.0, lift_hold_size: 0.0, lift_hold_pressure: 0.0, button_freeze_fingers: false, pad_flip: false, coast_use: true, coast_time_constant_ms: 500.0, coast_launch_speed: 40.0, coast_end_speed: 3.0, coast_pause_ms: 250.0, coast_rest_ms: 120.0 }
+=== coast.rest_ms at and beyond its limits
+text (144 bytes): "coast.rest_ms = -1\ncoast.rest_ms = 0\ncoast.rest_ms = 250\ncoast.rest_ms = 500\ncoast.rest_ms = 501\ncoast.rest_ms = -0.001\ncoast.rest_ms = 500.001\n"
+warning: line 1: coast.rest_ms = -1 is outside 0 – 500; set to 0
+warning: line 5: coast.rest_ms = 501 is outside 0 – 500; set to 500
+warning: line 6: coast.rest_ms = -0.001 is outside 0 – 500; set to 0
+warning: line 7: coast.rest_ms = 500.001 is outside 0 – 500; set to 500
+Settings { pointer_tracking: 0.6875, pointer_rate_ratio: 1.0, pointer_dpi: 96.0, pointer_scale: 1.0, pointer_flat_factor: 1.0, fresh_guard_ms: 200.0, fresh_guard_mm: 1.6, contact_down_size: 20.0, contact_up_size: 10.0, reject_palm_size: 900.0, lift_hold_size: 0.0, lift_hold_pressure: 0.0, button_freeze_fingers: false, pad_flip: false, coast_use: true, coast_time_constant_ms: 500.0, coast_launch_speed: 40.0, coast_end_speed: 3.0, coast_pause_ms: 60.0, coast_rest_ms: 500.0 }
+=== button.freeze_fingers words
+text (110 bytes): "button.freeze_fingers = on\nbutton.freeze_fingers = off\nbutton.freeze_fingers = true\nbutton.freeze_fingers = 1\n"
+warning: line 3: button.freeze_fingers takes on or off, not "true"
+warning: line 4: button.freeze_fingers takes on or off, not "1"
+Settings { pointer_tracking: 0.6875, pointer_rate_ratio: 1.0, pointer_dpi: 96.0, pointer_scale: 1.0, pointer_flat_factor: 1.0, fresh_guard_ms: 200.0, fresh_guard_mm: 1.6, contact_down_size: 20.0, contact_up_size: 10.0, reject_palm_size: 900.0, lift_hold_size: 0.0, lift_hold_pressure: 0.0, button_freeze_fingers: false, pad_flip: false, coast_use: true, coast_time_constant_ms: 500.0, coast_launch_speed: 40.0, coast_end_speed: 3.0, coast_pause_ms: 60.0, coast_rest_ms: 120.0 }
+=== pad.flip words
+text (58 bytes): "pad.flip = on\npad.flip = off\npad.flip = true\npad.flip = 1\n"
+warning: line 3: pad.flip takes on or off, not "true"
+warning: line 4: pad.flip takes on or off, not "1"
+Settings { pointer_tracking: 0.6875, pointer_rate_ratio: 1.0, pointer_dpi: 96.0, pointer_scale: 1.0, pointer_flat_factor: 1.0, fresh_guard_ms: 200.0, fresh_guard_mm: 1.6, contact_down_size: 20.0, contact_up_size: 10.0, reject_palm_size: 900.0, lift_hold_size: 0.0, lift_hold_pressure: 0.0, button_freeze_fingers: false, pad_flip: false, coast_use: true, coast_time_constant_ms: 500.0, coast_launch_speed: 40.0, coast_end_speed: 3.0, coast_pause_ms: 60.0, coast_rest_ms: 120.0 }
+=== coast.use words
+text (62 bytes): "coast.use = on\ncoast.use = off\ncoast.use = true\ncoast.use = 1\n"
+warning: line 3: coast.use takes on or off, not "true"
+warning: line 4: coast.use takes on or off, not "1"
+Settings { pointer_tracking: 0.6875, pointer_rate_ratio: 1.0, pointer_dpi: 96.0, pointer_scale: 1.0, pointer_flat_factor: 1.0, fresh_guard_ms: 200.0, fresh_guard_mm: 1.6, contact_down_size: 20.0, contact_up_size: 10.0, reject_palm_size: 900.0, lift_hold_size: 0.0, lift_hold_pressure: 0.0, button_freeze_fingers: false, pad_flip: false, coast_use: false, coast_time_constant_ms: 500.0, coast_launch_speed: 40.0, coast_end_speed: 3.0, coast_pause_ms: 60.0, coast_rest_ms: 120.0 }
+=== 1000 lines
+text (17793 bytes): "pointer.dpi = 49\npointer.dpi = 50\npointer.dpi = 51\npointer.dpi = 52\npointer.dpi = 53\npointer.dpi = 54\npointer.dpi = 55\npointer.dpi = 56\npointer.dpi = 57\npointer.dpi = 58\npointer.dpi = 59\npointer.dpi = 60\npointer.dpi = 61\npointer.dpi = 62\npointer.dpi = 63\npointer.dpi = 64\npointer.dpi = 65\npointer.dpi"
+Settings { pointer_tracking: 0.6875, pointer_rate_ratio: 1.0, pointer_dpi: 148.0, pointer_scale: 1.0, pointer_flat_factor: 1.0, fresh_guard_ms: 200.0, fresh_guard_mm: 1.6, contact_down_size: 20.0, contact_up_size: 10.0, reject_palm_size: 900.0, lift_hold_size: 0.0, lift_hold_pressure: 0.0, button_freeze_fingers: false, pad_flip: false, coast_use: true, coast_time_constant_ms: 500.0, coast_launch_speed: 40.0, coast_end_speed: 3.0, coast_pause_ms: 60.0, coast_rest_ms: 120.0 }
+=== 1001 lines
+text (17811 bytes): "pointer.dpi = 49\npointer.dpi = 50\npointer.dpi = 51\npointer.dpi = 52\npointer.dpi = 53\npointer.dpi = 54\npointer.dpi = 55\npointer.dpi = 56\npointer.dpi = 57\npointer.dpi = 58\npointer.dpi = 59\npointer.dpi = 60\npointer.dpi = 61\npointer.dpi = 62\npointer.dpi = 63\npointer.dpi = 64\npointer.dpi = 65\npointer.dpi"
+warning: the file is longer than 64 KiB or 1000 lines; the rest is ignored
+Settings { pointer_tracking: 0.6875, pointer_rate_ratio: 1.0, pointer_dpi: 148.0, pointer_scale: 1.0, pointer_flat_factor: 1.0, fresh_guard_ms: 200.0, fresh_guard_mm: 1.6, contact_down_size: 20.0, contact_up_size: 10.0, reject_palm_size: 900.0, lift_hold_size: 0.0, lift_hold_pressure: 0.0, button_freeze_fingers: false, pad_flip: false, coast_use: true, coast_time_constant_ms: 500.0, coast_launch_speed: 40.0, coast_end_speed: 3.0, coast_pause_ms: 60.0, coast_rest_ms: 120.0 }
+=== exactly 64 KiB
+text (65536 bytes): "############################################################################################################################################################################################################################################################################################################"
+Settings { pointer_tracking: 0.6875, pointer_rate_ratio: 1.0, pointer_dpi: 99.0, pointer_scale: 1.0, pointer_flat_factor: 1.0, fresh_guard_ms: 200.0, fresh_guard_mm: 1.6, contact_down_size: 20.0, contact_up_size: 10.0, reject_palm_size: 900.0, lift_hold_size: 0.0, lift_hold_pressure: 0.0, button_freeze_fingers: false, pad_flip: false, coast_use: true, coast_time_constant_ms: 500.0, coast_launch_speed: 40.0, coast_end_speed: 3.0, coast_pause_ms: 60.0, coast_rest_ms: 120.0 }
+=== 64 KiB and one byte
+text (65537 bytes): "############################################################################################################################################################################################################################################################################################################"
+warning: the file is longer than 64 KiB or 1000 lines; the rest is ignored
+Settings { pointer_tracking: 0.6875, pointer_rate_ratio: 1.0, pointer_dpi: 96.0, pointer_scale: 1.0, pointer_flat_factor: 1.0, fresh_guard_ms: 200.0, fresh_guard_mm: 1.6, contact_down_size: 20.0, contact_up_size: 10.0, reject_palm_size: 900.0, lift_hold_size: 0.0, lift_hold_pressure: 0.0, button_freeze_fingers: false, pad_flip: false, coast_use: true, coast_time_constant_ms: 500.0, coast_launch_speed: 40.0, coast_end_speed: 3.0, coast_pause_ms: 60.0, coast_rest_ms: 120.0 }
+=== 64 KiB and one line
+text (65553 bytes): "############################################################################################################################################################################################################################################################################################################"
+warning: the file is longer than 64 KiB or 1000 lines; the rest is ignored
+Settings { pointer_tracking: 0.6875, pointer_rate_ratio: 1.0, pointer_dpi: 96.0, pointer_scale: 1.0, pointer_flat_factor: 1.0, fresh_guard_ms: 200.0, fresh_guard_mm: 1.6, contact_down_size: 20.0, contact_up_size: 10.0, reject_palm_size: 900.0, lift_hold_size: 0.0, lift_hold_pressure: 0.0, button_freeze_fingers: false, pad_flip: false, coast_use: true, coast_time_constant_ms: 500.0, coast_launch_speed: 40.0, coast_end_speed: 3.0, coast_pause_ms: 60.0, coast_rest_ms: 120.0 }
+=== template
+text (1842 bytes): "# mt2d settings (SPEC §11). Every line below shows the default.\n# Change a value, or delete a line to keep its default.\n# Apple acceleration index (§9.1) [0.125 – 3]\npointer.tracking = 0.6875\n# `k` of §9.2 [0.25 – 2]\npointer.rate_ratio = 1.0\n# output pixels per inch of accelerated motion [48 – 384]\n"
+Settings { pointer_tracking: 0.6875, pointer_rate_ratio: 1.0, pointer_dpi: 96.0, pointer_scale: 1.0, pointer_flat_factor: 1.0, fresh_guard_ms: 200.0, fresh_guard_mm: 1.6, contact_down_size: 20.0, contact_up_size: 10.0, reject_palm_size: 900.0, lift_hold_size: 0.0, lift_hold_pressure: 0.0, button_freeze_fingers: false, pad_flip: false, coast_use: true, coast_time_constant_ms: 500.0, coast_launch_speed: 40.0, coast_end_speed: 3.0, coast_pause_ms: 60.0, coast_rest_ms: 120.0 }
+=== file: missing file
+Settings { pointer_tracking: 0.6875, pointer_rate_ratio: 1.0, pointer_dpi: 96.0, pointer_scale: 1.0, pointer_flat_factor: 1.0, fresh_guard_ms: 200.0, fresh_guard_mm: 1.6, contact_down_size: 20.0, contact_up_size: 10.0, reject_palm_size: 900.0, lift_hold_size: 0.0, lift_hold_pressure: 0.0, button_freeze_fingers: false, pad_flip: false, coast_use: true, coast_time_constant_ms: 500.0, coast_launch_speed: 40.0, coast_end_speed: 3.0, coast_pause_ms: 60.0, coast_rest_ms: 120.0 }
+=== file: missing directory
+Settings { pointer_tracking: 0.6875, pointer_rate_ratio: 1.0, pointer_dpi: 96.0, pointer_scale: 1.0, pointer_flat_factor: 1.0, fresh_guard_ms: 200.0, fresh_guard_mm: 1.6, contact_down_size: 20.0, contact_up_size: 10.0, reject_palm_size: 900.0, lift_hold_size: 0.0, lift_hold_pressure: 0.0, button_freeze_fingers: false, pad_flip: false, coast_use: true, coast_time_constant_ms: 500.0, coast_launch_speed: 40.0, coast_end_speed: 3.0, coast_pause_ms: 60.0, coast_rest_ms: 120.0 }
+=== file: empty path
+Settings { pointer_tracking: 0.6875, pointer_rate_ratio: 1.0, pointer_dpi: 96.0, pointer_scale: 1.0, pointer_flat_factor: 1.0, fresh_guard_ms: 200.0, fresh_guard_mm: 1.6, contact_down_size: 20.0, contact_up_size: 10.0, reject_palm_size: 900.0, lift_hold_size: 0.0, lift_hold_pressure: 0.0, button_freeze_fingers: false, pad_flip: false, coast_use: true, coast_time_constant_ms: 500.0, coast_launch_speed: 40.0, coast_end_speed: 3.0, coast_pause_ms: 60.0, coast_rest_ms: 120.0 }
+=== file: a directory
+error: InvalidInput: not a regular file
+=== file: invalid UTF-8
+warning: line 1: pointer.dpi takes a decimal number, not "1�0"
+warning: line 3: expected "name = value"
+Settings { pointer_tracking: 0.6875, pointer_rate_ratio: 1.0, pointer_dpi: 96.0, pointer_scale: 1.0, pointer_flat_factor: 1.0, fresh_guard_ms: 200.0, fresh_guard_mm: 1.6, contact_down_size: 20.0, contact_up_size: 10.0, reject_palm_size: 900.0, lift_hold_size: 0.0, lift_hold_pressure: 0.0, button_freeze_fingers: false, pad_flip: false, coast_use: false, coast_time_constant_ms: 500.0, coast_launch_speed: 40.0, coast_end_speed: 3.0, coast_pause_ms: 60.0, coast_rest_ms: 120.0 }
+=== file: a regular file
+Settings { pointer_tracking: 0.6875, pointer_rate_ratio: 1.0, pointer_dpi: 200.0, pointer_scale: 1.0, pointer_flat_factor: 1.0, fresh_guard_ms: 200.0, fresh_guard_mm: 1.6, contact_down_size: 20.0, contact_up_size: 10.0, reject_palm_size: 900.0, lift_hold_size: 0.0, lift_hold_pressure: 0.0, button_freeze_fingers: false, pad_flip: false, coast_use: true, coast_time_constant_ms: 500.0, coast_launch_speed: 40.0, coast_end_speed: 3.0, coast_pause_ms: 60.0, coast_rest_ms: 120.0 }
+=== file: an unreadable file
+error: PermissionDenied: Permission denied (os error 13)
+=== file: more than 64 KiB
+warning: the file is longer than 64 KiB or 1000 lines; the rest is ignored
+Settings { pointer_tracking: 0.6875, pointer_rate_ratio: 1.0, pointer_dpi: 96.0, pointer_scale: 1.0, pointer_flat_factor: 1.0, fresh_guard_ms: 200.0, fresh_guard_mm: 1.6, contact_down_size: 20.0, contact_up_size: 10.0, reject_palm_size: 900.0, lift_hold_size: 0.0, lift_hold_pressure: 0.0, button_freeze_fingers: false, pad_flip: false, coast_use: true, coast_time_constant_ms: 500.0, coast_launch_speed: 40.0, coast_end_speed: 3.0, coast_pause_ms: 60.0, coast_rest_ms: 120.0 }
+=== file: a socket
+error: Uncategorized: No such device or address (os error 6)
+=== file: a symbolic link to a file
+Settings { pointer_tracking: 0.6875, pointer_rate_ratio: 1.0, pointer_dpi: 200.0, pointer_scale: 1.0, pointer_flat_factor: 1.0, fresh_guard_ms: 200.0, fresh_guard_mm: 1.6, contact_down_size: 20.0, contact_up_size: 10.0, reject_palm_size: 900.0, lift_hold_size: 0.0, lift_hold_pressure: 0.0, button_freeze_fingers: false, pad_flip: false, coast_use: true, coast_time_constant_ms: 500.0, coast_launch_speed: 40.0, coast_end_speed: 3.0, coast_pause_ms: 60.0, coast_rest_ms: 120.0 }
+=== file: a dangling symbolic link
+Settings { pointer_tracking: 0.6875, pointer_rate_ratio: 1.0, pointer_dpi: 96.0, pointer_scale: 1.0, pointer_flat_factor: 1.0, fresh_guard_ms: 200.0, fresh_guard_mm: 1.6, contact_down_size: 20.0, contact_up_size: 10.0, reject_palm_size: 900.0, lift_hold_size: 0.0, lift_hold_pressure: 0.0, button_freeze_fingers: false, pad_flip: false, coast_use: true, coast_time_constant_ms: 500.0, coast_launch_speed: 40.0, coast_end_speed: 3.0, coast_pause_ms: 60.0, coast_rest_ms: 120.0 }

@@ -1,0 +1,4 @@
+missing: NotFound Some(2)
+a regular file: Uncategorized Some(25)
+a directory: Uncategorized Some(25)
+a symbolic link to a file: Uncategorized Some(25)

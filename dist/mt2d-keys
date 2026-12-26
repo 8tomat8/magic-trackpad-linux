@@ -1,0 +1,6 @@
+#!/bin/bash -p
+# mt2d key sender (SPEC §14.6): sends SIGURG to the process of mt2d.service at every layer change keyd reports.
+# Installed as /usr/local/lib/mt2d/mt2d-keys, owner root, mode 0755. Held line for line by audit check A16.
+while IFS= read -r line; do
+    [[ $line == [+-]* ]] && IFS= read -r pid < "$1" && [[ $pid =~ ^[1-9][0-9]*$ ]] && kill -URG "$pid"
+done 2>/dev/null

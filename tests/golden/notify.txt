@@ -1,0 +1,14 @@
+=== NOTIFY_SOCKET is a path
+datagram "READY=1"
+datagram "WATCHDOG=1"
+datagram "STATUS=two\nlines"
+datagram ""
+datagram "STATUS=ünïcode"
+=== NOTIFY_SOCKET is an abstract name
+datagram "READY=1"
+datagram "WATCHDOG=1"
+datagram "STATUS=two\nlines"
+datagram ""
+datagram "STATUS=ünïcode"
+=== NOTIFY_SOCKET is a relative path
+=== NOTIFY_SOCKET is empty

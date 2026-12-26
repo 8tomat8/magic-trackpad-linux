@@ -1,0 +1,418 @@
+=== mt2d [] env []
+exit Some(2)
+--- stdout
+--- stderr
+usage: mt2d run [--config PATH]
+       mt2d check [--config PATH]
+       mt2d table [--config PATH]
+       mt2d template
+       mt2d --version
+
+=== mt2d ["bogus"] env []
+exit Some(2)
+--- stdout
+--- stderr
+usage: mt2d run [--config PATH]
+       mt2d check [--config PATH]
+       mt2d table [--config PATH]
+       mt2d template
+       mt2d --version
+
+=== mt2d ["--version"] env []
+exit Some(0)
+--- stdout
+mt2d 0.1.0
+--- stderr
+
+=== mt2d ["--version", "x"] env []
+exit Some(2)
+--- stdout
+--- stderr
+usage: mt2d run [--config PATH]
+       mt2d check [--config PATH]
+       mt2d table [--config PATH]
+       mt2d template
+       mt2d --version
+
+=== mt2d ["template"] env []
+exit Some(0)
+--- stdout
+# mt2d settings (SPEC §11). Every line below shows the default.
+# Change a value, or delete a line to keep its default.
+# Apple acceleration index (§9.1) [0.125 – 3]
+pointer.tracking = 0.6875
+# `k` of §9.2 [0.25 – 2]
+pointer.rate_ratio = 1.0
+# output pixels per inch of accelerated motion [48 – 384]
+pointer.dpi = 96
+# overall pointer speed factor [0.2 – 4]
+pointer.scale = 1.0
+# the compositor's flat-profile factor for `mt2d surface`: 1 + its pointer-speed setting (§8.4) [0.005 – 2]
+pointer.flat_factor = 1.0
+# a new touch moves exactly as the finger does for this long (§8.7); 0 = off [0 – 2000]
+fresh.guard_ms = 200
+# … or until it has moved this far from where it landed [0.5 – 10]
+fresh.guard_mm = 1.6
+# size at which a contact becomes a touch (§7.3); 0 = every contact is a touch [0 – 1020]
+contact.down_size = 20
+# size below which a touch ends [0 – 1020]
+contact.up_size = 10
+# size above which a contact is a palm; 0 = none [0 – 1020]
+reject.palm_size = 900
+# hold a contact still while its size is below this (§7.4); 0 = off [0 – 1020]
+lift.hold_size = 0
+# hold a contact still while its pressure is below this; 0 = off [0 – 253]
+lift.hold_pressure = 0
+# hold the fingers that were down when the button was pressed, while it is held (§7.4) [on / off]
+button.freeze_fingers = off
+# the trackpad lies turned by 180° (§7.1) [on / off]
+pad.flip = off
+# coast after a two-finger scroll [on / off]
+coast.use = on
+# `τ` [100 – 2000]
+coast.time_constant_ms = 500
+# slowest speed (mm/s) that starts a coast [10 – 300]
+coast.launch_speed = 40
+# a coast ends below this speed (mm/s) [1 – 30]
+coast.end_speed = 3
+# longest pause before lift that still coasts; longest time one finger may trail the other [20 – 250]
+coast.pause_ms = 60
+# rest before the ghosts lift [0 – 500]
+coast.rest_ms = 120
+--- stderr
+
+=== mt2d ["template", "x"] env []
+exit Some(2)
+--- stdout
+--- stderr
+usage: mt2d run [--config PATH]
+       mt2d check [--config PATH]
+       mt2d table [--config PATH]
+       mt2d template
+       mt2d --version
+
+=== mt2d ["TEMPLATE"] env []
+exit Some(2)
+--- stdout
+--- stderr
+usage: mt2d run [--config PATH]
+       mt2d check [--config PATH]
+       mt2d table [--config PATH]
+       mt2d template
+       mt2d --version
+
+=== mt2d ["--help"] env []
+exit Some(2)
+--- stdout
+--- stderr
+usage: mt2d run [--config PATH]
+       mt2d check [--config PATH]
+       mt2d table [--config PATH]
+       mt2d template
+       mt2d --version
+
+=== mt2d ["-h"] env []
+exit Some(2)
+--- stdout
+--- stderr
+usage: mt2d run [--config PATH]
+       mt2d check [--config PATH]
+       mt2d table [--config PATH]
+       mt2d template
+       mt2d --version
+
+=== mt2d ["table", "--config"] env []
+exit Some(2)
+--- stdout
+--- stderr
+usage: mt2d run [--config PATH]
+       mt2d check [--config PATH]
+       mt2d table [--config PATH]
+       mt2d template
+       mt2d --version
+
+=== mt2d ["table", "--conf", "x"] env []
+exit Some(2)
+--- stdout
+--- stderr
+usage: mt2d run [--config PATH]
+       mt2d check [--config PATH]
+       mt2d table [--config PATH]
+       mt2d template
+       mt2d --version
+
+=== mt2d ["table", "--config", "a", "b"] env []
+exit Some(2)
+--- stdout
+--- stderr
+usage: mt2d run [--config PATH]
+       mt2d check [--config PATH]
+       mt2d table [--config PATH]
+       mt2d template
+       mt2d --version
+
+=== mt2d ["table", "x"] env []
+exit Some(2)
+--- stdout
+--- stderr
+usage: mt2d run [--config PATH]
+       mt2d check [--config PATH]
+       mt2d table [--config PATH]
+       mt2d template
+       mt2d --version
+
+=== mt2d ["�x"] env []
+exit Some(2)
+--- stdout
+--- stderr
+usage: mt2d run [--config PATH]
+       mt2d check [--config PATH]
+       mt2d table [--config PATH]
+       mt2d template
+       mt2d --version
+
+=== mt2d ["table", "--config", "<dir>/�name"] env []
+exit Some(0)
+--- stdout
+K = 11.68504 px/mm
+  mm/s       ppm      px/s    ppm/K
+     5    3.9281      19.6  0.33616
+    10    4.3039      43.0  0.36833
+    25    5.4344     135.9  0.46507
+    50    7.3287     366.4  0.62718
+   100   11.1551    1115.5  0.95465
+   150   15.0323    2254.8  1.28645
+   250   22.4987    5624.7  1.92543
+   400   27.9157   11166.3  2.38901
+--- stderr
+
+=== mt2d ["table", "--config", "<dir>/absent.conf"] env []
+exit Some(0)
+--- stdout
+K = 11.68504 px/mm
+  mm/s       ppm      px/s    ppm/K
+     5    3.9281      19.6  0.33616
+    10    4.3039      43.0  0.36833
+    25    5.4344     135.9  0.46507
+    50    7.3287     366.4  0.62718
+   100   11.1551    1115.5  0.95465
+   150   15.0323    2254.8  1.28645
+   250   22.4987    5624.7  1.92543
+   400   27.9157   11166.3  2.38901
+--- stderr
+
+=== mt2d ["table", "--config", "<dir>/warn.conf"] env []
+exit Some(0)
+--- stdout
+K = 11.68504 px/mm
+  mm/s       ppm      px/s    ppm/K
+     5   15.7123      78.6  1.34465
+    10   17.2156     172.2  1.47330
+    25   21.7375     543.4  1.86029
+    50   29.3146    1465.7  2.50873
+   100   44.6206    4462.1  3.81861
+   150   60.1290    9019.4  5.14581
+   250   89.9948   22498.7  7.70171
+   400  111.6628   44665.1  9.55605
+--- stderr
+mt2d: <dir>/warn.conf: line 1: pointer.dpi = 999 is outside 48 – 384; set to 384
+mt2d: <dir>/warn.conf: line 2: unknown setting "bogus"
+mt2d: <dir>/warn.conf: line 3: pad.flip takes on or off, not "maybe\u{1b}[31m"
+mt2d: <dir>/warn.conf: line 4: expected "name = value"
+
+=== mt2d ["table", "--config", "<dir>/adir"] env []
+exit Some(0)
+--- stdout
+K = 11.68504 px/mm
+  mm/s       ppm      px/s    ppm/K
+     5    3.9281      19.6  0.33616
+    10    4.3039      43.0  0.36833
+    25    5.4344     135.9  0.46507
+    50    7.3287     366.4  0.62718
+   100   11.1551    1115.5  0.95465
+   150   15.0323    2254.8  1.28645
+   250   22.4987    5624.7  1.92543
+   400   27.9157   11166.3  2.38901
+--- stderr
+mt2d: cannot read <dir>/adir: not a regular file
+
+=== mt2d ["table", "--config", "<dir>/curve0.conf"] env []
+exit Some(0)
+--- stdout
+K = 11.68504 px/mm
+  mm/s       ppm      px/s    ppm/K
+     5    3.5963      18.0  0.30777
+    10    3.7155      37.2  0.31797
+    25    4.0742     101.9  0.34867
+    50    4.6750     233.8  0.40009
+   100    5.8879     588.8  0.50388
+   150    7.1157    1067.4  0.60896
+   250    9.4368    2359.2  0.80760
+   400   11.0673    4426.9  0.94713
+--- stderr
+
+=== mt2d ["table", "--config", "<dir>/curve1.conf"] env []
+exit Some(0)
+--- stdout
+K = 11.68504 px/mm
+  mm/s       ppm      px/s    ppm/K
+     5    4.6409      23.2  0.39717
+    10    5.6370      56.4  0.48241
+    25    8.6391     216.0  0.73933
+    50   13.6896     684.5  1.17155
+   100   23.9662    2396.6  2.05101
+   150   34.4771    5171.6  2.95054
+   250   55.3549   13838.7  4.73725
+   400   70.7976   28319.0  6.05882
+--- stderr
+
+=== mt2d ["table", "--config", "<dir>/curve2.conf"] env []
+exit Some(0)
+--- stdout
+K = 11.68504 px/mm
+  mm/s       ppm      px/s    ppm/K
+     5    6.4185      32.1  0.54929
+    10    9.0762      90.8  0.77674
+    25   17.1619     429.0  1.46871
+    50   31.0129    1550.6  2.65407
+   100   60.1209    6012.1  5.14512
+   150   91.1034   13665.5  7.79659
+   250  157.2431   39310.8 13.45679
+   400  199.2561   79702.4 17.05224
+--- stderr
+
+=== mt2d ["table", "--config", "<dir>/curve3.conf"] env []
+exit Some(0)
+--- stdout
+K = 11.68504 px/mm
+  mm/s       ppm      px/s    ppm/K
+     5    3.5712      17.9  0.30562
+    10    3.6275      36.3  0.31044
+    25    3.7965      94.9  0.32490
+    50    4.0785     203.9  0.34904
+   100    4.6439     464.4  0.39742
+   150    5.2111     781.7  0.44597
+   250    6.3511    1587.8  0.54352
+   400    8.0748    3229.9  0.69104
+--- stderr
+
+=== mt2d ["table", "--config", "<dir>/curve4.conf"] env []
+exit Some(0)
+--- stdout
+K = 11.68504 px/mm
+  mm/s       ppm      px/s    ppm/K
+     5   62.8492     314.2  5.37861
+    10   68.8623     688.6  5.89320
+    25   86.9501    2173.8  7.44115
+    50  117.2584    5862.9 10.03492
+   100  178.4824   17848.2 15.27444
+   150  240.5161   36077.4 20.58325
+   250  359.9792   89994.8 30.80684
+   400  446.6512  178660.5 38.22419
+--- stderr
+
+=== mt2d ["table", "--config", "<dir>/curve5.conf"] env []
+exit Some(0)
+--- stdout
+K = 0.05843 px/mm
+  mm/s       ppm      px/s    ppm/K
+     5    3.9281      19.6 67.23257
+    10    4.3039      43.0 73.66503
+    25    5.4344     135.9 93.01436
+    50    7.3287     366.4 125.43650
+   100   11.1551    1115.5 190.93044
+   150   15.0323    2254.8 257.29061
+   250   22.4987    5624.7 385.08554
+   400   27.9157   11166.3 477.80237
+--- stderr
+
+=== mt2d ["table", "--config", "<dir>/curve6.conf"] env []
+exit Some(0)
+--- stdout
+K = 23.37008 px/mm
+  mm/s       ppm      px/s    ppm/K
+     5    0.7856       3.9  0.03362
+    10    0.8608       8.6  0.03683
+    25    1.0869      27.2  0.04651
+    50    1.4657      73.3  0.06272
+   100    2.2310     223.1  0.09547
+   150    3.0065     451.0  0.12865
+   250    4.4997    1124.9  0.19254
+   400    5.5831    2233.3  0.23890
+--- stderr
+
+=== mt2d ["table", "--config", "<dir>/curve7.conf"] env []
+exit Some(0)
+--- stdout
+K = 11.68504 px/mm
+  mm/s       ppm      px/s    ppm/K
+     5    2.7368      13.7  0.23421
+    10    3.6177      36.2  0.30960
+    25    6.2829     157.1  0.53769
+    50   10.7994     540.0  0.92421
+   100   20.1114    2011.1  1.72113
+   150   29.7957    4469.3  2.54990
+   250   49.6916   12422.9  4.25259
+   400   62.8383   25135.3  5.37767
+--- stderr
+
+=== mt2d ["table"] env [("XDG_CONFIG_HOME", "<dir>/xdg"), ("HOME", "<dir>/home")]
+exit Some(0)
+--- stdout
+K = 11.68504 px/mm
+  mm/s       ppm      px/s    ppm/K
+     5    4.4652      22.3  0.38213
+    10    5.3037      53.0  0.45389
+    25    7.8295     195.7  0.67005
+    50   12.0733     603.7  1.03323
+   100   20.6891    2068.9  1.77056
+   150   29.4757    4421.4  2.52252
+   250   46.8017   11700.4  4.00526
+   400   59.7109   23884.4  5.11003
+--- stderr
+
+=== mt2d ["table"] env [("XDG_CONFIG_HOME", ""), ("HOME", "<dir>/home")]
+exit Some(0)
+--- stdout
+K = 11.68504 px/mm
+  mm/s       ppm      px/s    ppm/K
+     5    6.4185      32.1  0.54929
+    10    9.0762      90.8  0.77674
+    25   17.1619     429.0  1.46871
+    50   31.0129    1550.6  2.65407
+   100   60.1209    6012.1  5.14512
+   150   91.1034   13665.5  7.79659
+   250  157.2431   39310.8 13.45679
+   400  199.2561   79702.4 17.05224
+--- stderr
+
+=== mt2d ["table"] env [("HOME", "<dir>/home")]
+exit Some(0)
+--- stdout
+K = 11.68504 px/mm
+  mm/s       ppm      px/s    ppm/K
+     5    6.4185      32.1  0.54929
+    10    9.0762      90.8  0.77674
+    25   17.1619     429.0  1.46871
+    50   31.0129    1550.6  2.65407
+   100   60.1209    6012.1  5.14512
+   150   91.1034   13665.5  7.79659
+   250  157.2431   39310.8 13.45679
+   400  199.2561   79702.4 17.05224
+--- stderr
+
+=== mt2d ["table"] env []
+exit Some(0)
+--- stdout
+K = 11.68504 px/mm
+  mm/s       ppm      px/s    ppm/K
+     5    3.9281      19.6  0.33616
+    10    4.3039      43.0  0.36833
+    25    5.4344     135.9  0.46507
+    50    7.3287     366.4  0.62718
+   100   11.1551    1115.5  0.95465
+   150   15.0323    2254.8  1.28645
+   250   22.4987    5624.7  1.92543
+   400   27.9157   11166.3  2.38901
+--- stderr
+

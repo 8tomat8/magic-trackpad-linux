@@ -1,0 +1,12 @@
+# mt2d key sender (SPEC §14.6), installed in /etc/systemd/system/, owner root, mode 0644. Held line for line by audit check A16.
+[Unit]
+Description=mt2d: the layer changes of keyd, for the service manager alone
+
+[Socket]
+ListenStream=/run/mt2d-layers.sock
+SocketMode=0600
+Accept=yes
+MaxConnections=2
+
+[Install]
+WantedBy=sockets.target
